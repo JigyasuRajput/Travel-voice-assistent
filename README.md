@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌍 Travel Outfit Assistant
 
-## Getting Started
+**Live Demo:** [Coming Soon](#)
 
-First, run the development server:
+![Travel Voice Weather Assistant](./src/app/screenshot.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 📖 Description
+
+**English:**  
+An intelligent, bilingual (Japanese/English) travel planning assistant that combines real-time weather data with AI-powered outfit recommendations and voice input capabilities. Simply speak or type your travel destination, and get personalized clothing suggestions, weather forecasts, and travel tips powered by advanced AI models.
+
+**日本語:**  
+リアルタイムの天気データとAI駆動の服装提案、音声入力機能を組み合わせたインテリジェントな二言語（日本語・英語）旅行計画アシスタントです。旅行先を話すか入力するだけで、高度なAIモデルによるパーソナライズされた服装提案、天気予報、旅行のヒントが得られます。
+
+---
+
+## ✨ Key Features
+
+**English:**
+- 🎤 **Voice Input Support** - Record travel queries in Japanese or English using advanced speech recognition (Groq Whisper Large V3 Turbo)
+- 🌍 **Bilingual Interface** - Seamlessly switch between Japanese and English with full localization
+- 🌤️ **Real-time Weather Data** - Live weather forecasts powered by Open-Meteo API with 5-day predictions
+- 🤖 **AI-Powered Recommendations** - Smart outfit suggestions based on weather, culture, and destination using LLaMA 3.3 70B
+- 🗺️ **Interactive Maps** - Visual location display with OpenStreetMap integration
+- 📱 **Responsive Design** - Clean, professional UI optimized for all devices
+- ⚡ **Fast Performance** - Optimized API calls with minimal latency using Groq's fastest models
+
+**日本語:**
+- 🎤 **音声入力対応** - 高度な音声認識（Groq Whisper Large V3 Turbo）を使用して、日本語または英語で旅行クエリを録音
+- 🌍 **二言語インターフェース** - 完全なローカライゼーションで日本語と英語をシームレスに切り替え
+- 🌤️ **リアルタイム天気データ** - Open-Meteo APIによる5日間の予報を含むライブ天気予報
+- 🤖 **AI駆動の提案** - LLaMA 3.3 70Bを使用した天気、文化、目的地に基づくスマートな服装提案
+- 🗾 **日本に特化** - 主要な日本の都市（東京、大阪、京都、札幌、福岡、那覇）のプリロードされた天気カード
+- 🗺️ **インタラクティブマップ** - OpenStreetMap統合による視覚的な場所表示
+- 📱 **レスポンシブデザイン** - すべてのデバイスに最適化されたクリーンでプロフェッショナルなUI
+- ⚡ **高速パフォーマンス** - Groqの最速モデルを使用した最小限のレイテンシで最適化されたAPI呼び出し
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TB
+    %% Client Layer
+    subgraph Client["Client · Next.js + React UI"]
+        A["User Input (Text / Voice)"]
+        B["Voice Recorder (Web Audio + MediaRecorder)"]
+        C["Language Toggle (EN ⇆ JA)"]
+        D["Result Panels (Weather · Map · Itinerary)"]
+    end
+
+    %% Server Actions
+    subgraph Server["Next.js Server Actions"]
+        E["transcribeAudio()\n(Groq Whisper Large V3 Turbo)"]
+        F["parseTravelIntent()\n(Groq LLaMA 3.3 70B)"]
+        G["fetchWeatherSummary()\n(Open-Meteo Geocoding + Forecast)"]
+        H["generateItinerary()\n(Groq LLaMA 3.3 70B)"]
+    end
+
+    %% External Providers
+    subgraph Providers["External Services"]
+        I["Groq Whisper API"]
+        J["Groq LLaMA API"]
+        K["Open-Meteo APIs"]
+    end
+
+    %% Flows
+    A -- "Text Query" --> F
+    A -- "Voice Trigger" --> B --> E
+    E --> F
+    F --> G
+    G --> H
+    G --> D
+    H --> D
+    C --> A
+
+    %% Provider Links
+    E --- I
+    F --- J
+    H --- J
+    G --- K
+
+    %% Status Feedback
+    F -->|Status Updates| D
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Frontend
+- **Framework:** Next.js 16 (App Router) with React 19.2
+- **Language:** TypeScript 5
+- **Styling:** Tailwind CSS 4
+- **UI Components:** Lucide React (Icons)
+- **Maps:** React Leaflet + OpenStreetMap
+- **Animations:** Framer Motion
+- **State Management:** React Hooks + SWR
 
-## Learn More
+### Backend / APIs
+- **AI/ML:**
+  - Groq SDK (LLaMA 3.3 70B Versatile for chat)
+  - Groq Whisper Large V3 Turbo (Speech-to-text)
+- **Weather Data:** Open-Meteo API (Free, no API key required)
+- **Geocoding:** Open-Meteo Geocoding API
 
-To learn more about Next.js, take a look at the following resources:
+### Development Tools
+- **Package Manager:** npm
+- **Linting:** ESLint 9 with Next.js config
+- **Type Safety:** TypeScript with strict mode
+- **Schema Validation:** Zod 4.1
+- **HTTP Client:** Axios 1.13
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Example Usage
 
-## Deploy on Vercel
+**English Queries:**
+```
+"What should I wear for climbing Mount Fuji?"
+"Planning a trip to Osaka next week"
+"What's the weather like in Kyoto?"
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**日本語クエリ:**
+```
+「富士登山の服装を教えて」
+「来週大阪に旅行します」
+「京都の天気はどうですか？」
+```

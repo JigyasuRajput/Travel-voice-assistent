@@ -19,10 +19,16 @@
 
 # production
 /build
+/.turbo
+/.swc
 
 # misc
 .DS_Store
 *.pem
+
+# editors
+.idea/
+.vscode/
 
 # debug
 npm-debug.log*
