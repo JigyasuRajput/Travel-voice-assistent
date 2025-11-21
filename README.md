@@ -1,6 +1,6 @@
 # 🌍 Travel Outfit Assistant
 
-**Live Demo:** [Coming Soon](#)
+**Live Demo:** [https://travel-voice-assistent.vercel.app](https://travel-voice-assistent.vercel.app/)
 
 ![Travel Voice Weather Assistant](./src/app/screenshot.png)
 
